@@ -44,11 +44,11 @@ jobs:
         run: go test -race -count=1 -coverprofile=coverage.out ./...
 
       - name: Install coverctl
-        if: matrix.go-version == '1.26'
+        if: matrix.go-version == '1.26.12'
         run: go install go.klarlabs.de/coverctl@v1.17.0
 
       - name: Enforce coverage policy
-        if: matrix.go-version == '1.26'
+        if: matrix.go-version == '1.26.12'
         run: coverctl check --profile ./coverage.out --from-profile -o json
         # `coverctl check` exits 1 on any domain falling below its
         # threshold in .coverctl.yaml. Tighten thresholds with
